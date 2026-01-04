@@ -1,6 +1,6 @@
 # Transhumanism | The Secret Files | Opening Puffs
 
-In the challenge we are required to analyse a given file's data to recover another hidden file containing the flag.
+In the challenge we are required to analyse a given pdf file's data which contains another file hidden in its binary content and then use the hinted OpenPuff tool to recover the final flag.
 
 **Author** - MarshmalloQi
 
@@ -15,9 +15,43 @@ The [Jmail](https://jmail.world) site is a simulation of gmail where you log in 
 
 The `data.pdf` file is of size 19.2MBs but shows a single blank page on opening it which indicates the presence of hidden data. So we view it as a text file to analyse its data.
 
-On opening the file using a *hex editor* like **101 editor** to view the file's binary data, we will see that even after the string `%%EOF` which should mark the end of a pdf file, there is a huge amount of data. It is the binary data of a video file which might contains the flag.
+There could be binary data of another file hidden in binary contents of this file. We can use the binwalk command to find headers of other file types in abinary stream of a file:
 
-Lastly the name of the challenge indicates the use of **OpenPuff** steganography tool to extract the flag from the files.
+```bash
+$ binwalk data.pdf
+```
+```
+DECIMAL       HEXADECIMAL     DESCRIPTION
+--------------------------------------------------------------------------------
+0             0x0             PDF document, version: "1.6"
+
+```
+
+Binwalk couldn't find any other file headers in the files binary data. We can also use the strings command to look for some identifiable data ourselves:
+```bash
+$ strings data.pdf
+```
+```
+endstream
+endobj
+startxref
+4576
+%%EOF
+ ftypisom
+isomiso2avc1mp41
+E.moov
+lmvhd
+trak
+\tkhd
+```
+
+This shows that pdf file's content does not end at '%%EOF' where it should according to the pdf format and that it indeed has more data appended to it at the end. Moreover, the particular strings 'ftypeisom' and 'isomiso2avc1mp41' indicate that the appended data might be that of a video file.
+
+We need to extract or carve this data to obtain the video file. We can use a hex editor to directly remove copy the video file data or rather remove the useless pdf data before it and then save the modified binary with an appropriate video file extension.
+
+On opening the file using a *hex editor* like **101 editor** to view the file's binary data directly, we can find the data that wehad been It is the binary data of a video file which might contains the flag.
+
+The video is an 'edit' on about the JE and Transhumanism case and does not contain any useful hint in itself. So, we use the last hint provided in the name of the challenge itsellf indicating the use of **OpenPuff** steganography tool to extract the flag from the files.
 
 ## Solution Walkthrough
 

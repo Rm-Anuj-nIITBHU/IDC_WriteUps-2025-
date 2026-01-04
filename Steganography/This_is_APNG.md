@@ -1,16 +1,31 @@
-**Statement**
-This is my pet called p3p3 , after Aerex hacked into my computer and stole the files , as he was fired from my company , my dear frog also got some fishy ideas , me OBV being intelligent saw this coming so I gave this question to my frog to solve , if it gave me the correct flag then it would live or else we know what happens to traitors . You being a filthy animal rights activist are helping my frog p3p3 , so help him get the correct flag. { I am angry as you are helping my frog 😡😡}
+# This is APNG
 
-**Points** 50
+In this challenge we have to analyse the frame-wise animation of a file of APNG format to find the flag.
 
-**FLAG** IDC{p3Pe_tHi5_is_4PNG}
+**Author** - Sexa
 
-**SOLUTION**
-	- Download the p3p3.png file which is actually an apng or animated png file.
-	- Download the 'apngdis' software using command 'apt install apngdis'.
-	- Use apngdis to disassemble the frames of the animation using the command 'apngdis /path/to/p3p3.png'.
-	- This will extract the frames and a corresponding text file conatining the delay time of each frame.
-	- Note down the delay of each frame to obtain "73 68 67 123 112 51 80 101 95 116 72 105 53 95 105 115 95 52 80 78 71 125".
-	- Enter the numbers in cyberchef.io and use recipe "From Decimal" to get the flag.
-	
-**Core concpet** Analyzing animation of APNG file.
+**Points** - 50
+
+### Files provided:
+- `p3p3.png` A png file that is animated.
+
+### Analysing the files
+
+We have been provided the file named `p3p3.png` which in first look, seems lke a normal `png` file but on opening it, appears as an animated slideshow. This format is what is called as '**APNG**' which stands for **Animated Portable Network Graphics** which is an extension to the pre-existing PNG format allowing it to be animated.
+
+<img src="Assets/p3p3.png" width="300px"/>
+
+## Solution Walkthrough
+
+**Step One** - 
+
+**Step Two** - 
+
+### Final flag : 
+`IDC{Flag}`
+
+## Key Concepts
+
+- point1
+- point2
+IDC{p3Pe_tHi5_is_4PNG}
