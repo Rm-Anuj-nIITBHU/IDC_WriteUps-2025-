@@ -13,7 +13,6 @@ In this challenge, we reverse an encryption to obtain original flag from the enc
 ### Analysing the files
 
 `main.c` file contains the code-
-
 ``` c
 #include <stdio.h>
 #include <string.h>
@@ -63,7 +62,6 @@ int main(){
 ```
 
 We see two main functions `solve()`-
-
 ``` c
 char *solve(char *inp, int len){    
     unsigned int key = 0xdeadbeaf;
@@ -75,11 +73,9 @@ char *solve(char *inp, int len){
     return inp;
 }
 ```
-
 Which rotates a 32 bit integer value `0xdeadbeaf` once for each character of the input string i.e. 32 times and performs XOR operation on them
 
 and `solve_2`-
-
 ```c
 char *solve_2(char *inp, char inp_2, int len){
   char *stng = (char *)malloc(len + 1);
@@ -102,14 +98,15 @@ But in the 'solve_2' a key character is used for which the character at 5th inde
 
 Since we don't know the flag and hence the key character, we have to brute force this step with all 256 possible charcters.
 
+
+
 ## Solution Walkthrough
 
 - **Step One** - We modify the code to take input from the file.
 - **Step Two** - Add modify the line calling the solve_2 function to loop through all 8 bit chars as key and print all outputs.
 
 Final code `main2` -
-
-```c
+``` c
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
